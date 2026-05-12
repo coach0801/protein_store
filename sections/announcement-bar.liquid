@@ -1,0 +1,37 @@
+<div class="announcement-bar">
+  <div class="container">
+    <div class="announcement-bar__track">
+      {% for block in section.blocks %}
+        <span>{{ block.settings.message }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "message",
+          "label": "Message",
+          "default": "FREE SHIPPING ON ORDERS $55+"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "message", "settings": { "message": "FREE SHIPPING ON ORDERS $55+" } },
+      { "type": "message", "settings": { "message": "60-DAY SATISFACTION GUARANTEE" } },
+      { "type": "message", "settings": { "message": "MADE IN CANADA" } }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <h3>{{ settings.logo_text_part_one }}<span style="color: var(--color-accent);">{{ settings.logo_text_part_two }}</span></h3>
+        <p>{{ section.settings.brand_blurb }}</p>
+        <div class="site-footer__social">
+          {% if settings.social_instagram != blank %}<a href="{{ settings.social_instagram }}" aria-label="Instagram">IG</a>{% endif %}
+          {% if settings.social_tiktok != blank %}<a href="{{ settings.social_tiktok }}" aria-label="TikTok">TT</a>{% endif %}
+          {% if settings.social_facebook != blank %}<a href="{{ settings.social_facebook }}" aria-label="Facebook">FB</a>{% endif %}
+          {% if settings.social_linkedin != blank %}<a href="{{ settings.social_linkedin }}" aria-label="LinkedIn">IN</a>{% endif %}
+        </div>
+      </div>
+
+      {% for block in section.blocks %}
+        {% if block.type == 'column' %}
+          <div class="site-footer__col">
+            <h4>{{ block.settings.heading }}</h4>
+            <ul>
+              {% assign links = block.settings.links | newline_to_br | split: '<br />' %}
+              {% for link in links %}
+                {% assign parts = link | strip | split: '|' %}
+                {% if parts.size == 2 %}
+                  <li><a href="{{ parts[1] | strip }}">{{ parts[0] | strip }}</a></li>
+                {% elsif parts[0] != blank %}
+                  <li><a href="#">{{ parts[0] | strip }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'Good Protein' }}. All rights reserved.</span>
+      <span>Made with care in Canada 🇨🇦</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "textarea", "id": "brand_blurb", "label": "Brand blurb", "default": "Balanced, convenient shakes crafted to give your body what it deserves. Plant-based, Canadian-made, and over 75 million shakes strong." }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "textarea", "id": "links", "label": "Links (one per line, format: Label|URL)", "default": "All Products|/collections/all\nIngredients|/pages/ingredients\nRecipes|/blogs/recipes\nSubscribe & Save|/pages/subscribe\nGift Card|/products/gift-card" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "column", "settings": { "heading": "Shop",    "links": "All Products|/collections/all\nIngredients|/pages/ingredients\nRecipes|/blogs/recipes\nSubscribe & Save|/pages/subscribe\nGift Card|/products/gift-card" } },
+      { "type": "column", "settings": { "heading": "Learn",   "links": "Our Story|/pages/our-story\nReviews|/pages/reviews\nRefer a Friend|/pages/refer\nBecome an Affiliate|/pages/affiliate\nStore Locator|/pages/locator" } },
+      { "type": "column", "settings": { "heading": "Support", "links": "Help Center|/pages/help\nContact Us|/pages/contact\nManage Subscription|/account\nTracking Page|/pages/tracking\nTerms|/policies/terms-of-service\nPrivacy|/policies/privacy-policy" } }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,53 @@
+<div class="collection">
+  <div class="container">
+    <header class="collection__header">
+      <span class="section-header__eyebrow">{{ collection.metafields.custom.eyebrow | default: 'Shop' }}</span>
+      <h1 class="collection__title">{{ collection.title | default: 'All Products' }}</h1>
+      <p class="collection__desc">{{ collection.description | default: 'Browse our full lineup of plant-based shakes, high-protein blends, and functional wellness boosters.' }}</p>
+    </header>
+
+    <div class="collection__toolbar">
+      <span class="collection__count">{{ collection.products_count | default: 22 }} products</span>
+      <div class="collection__sort">
+        <label for="sort" class="visually-hidden">Sort</label>
+        <select id="sort" name="sort_by">
+          <option value="manual">Featured</option>
+          <option value="best-selling">Best Selling</option>
+          <option value="price-ascending">Price, low to high</option>
+          <option value="price-descending">Price, high to low</option>
+          <option value="title-ascending">A — Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      {% if collection.products.size > 0 %}
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      {% else %}
+        {%- comment -%} Demo data when no products exist on the store yet {%- endcomment -%}
+        {% assign demo_flavors = 'Piña Colada,Vanilla Milkshake,Chocolate Fudge,Strawberries & Cream,Vanilla Cupcake,Peanut Butter,Mocha,Salted Caramel,Cookies & Cream,Chai Latte,Bananas & Cream,Mint Chocolate Chip,Mixed Berries,Unflavoured' | split: ',' %}
+        {% for flavor in demo_flavors %}
+          <article class="product-card">
+            <a href="/products/{{ flavor | handle }}">
+              <div class="product-card__media">
+                <div class="product-card__media-label">{{ flavor }}</div>
+              </div>
+              <div class="product-card__rating">
+                <span class="product-card__rating-stars">★★★★★</span>
+                <span>(1,000+)</span>
+              </div>
+              <h3 class="product-card__title">{{ flavor }}</h3>
+              <p class="product-card__meta">All-in-One Shake · 440g · 10 servings</p>
+              <div class="product-card__price">$37.99</div>
+            </a>
+            <div class="product-card__action">
+              <button class="btn btn--primary btn--block" type="button">Add to Cart</button>
+            </div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>

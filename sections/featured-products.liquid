@@ -1,0 +1,84 @@
+<section class="featured-products" id="shop">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="product-grid">
+      {% for block in section.blocks %}
+        <article class="product-card">
+          <a href="{{ block.settings.url | default: '#' }}" aria-label="{{ block.settings.title }}">
+            <div class="product-card__media">
+              {% if block.settings.badge != blank %}
+                <span class="product-card__badge">{{ block.settings.badge }}</span>
+              {% endif %}
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 600 | image_tag: alt: block.settings.title }}
+              {% else %}
+                <div class="product-card__media-label">{{ block.settings.title }}</div>
+              {% endif %}
+            </div>
+            <div class="product-card__rating">
+              <span class="product-card__rating-stars">★★★★★</span>
+              <span>({{ block.settings.review_count }})</span>
+            </div>
+            <h3 class="product-card__title">{{ block.settings.title }}</h3>
+            <p class="product-card__meta">{{ block.settings.meta }}</p>
+            <div class="product-card__price">{{ block.settings.price }}</div>
+          </a>
+          <div class="product-card__action">
+            <button class="btn btn--primary btn--block" type="button">Add to Cart</button>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div style="text-align:center; margin-top:48px;">
+      <a href="{{ section.settings.view_all_url }}" class="btn btn--secondary">{{ section.settings.view_all_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Bestsellers" },
+    { "type": "text", "id": "title", "label": "Title", "default": "All-in-One Shake — 14 Delicious Flavors" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Plant-based protein, vitamins, minerals, fibre, probiotics, antioxidants, and superfoods in every scoop." },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "Shop All Flavors" },
+    { "type": "url", "id": "view_all_url", "label": "View all URL" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Product title" },
+        { "type": "text", "id": "meta", "label": "Meta", "default": "440g · 10 servings" },
+        { "type": "text", "id": "price", "label": "Price", "default": "$37.99" },
+        { "type": "text", "id": "badge", "label": "Badge" },
+        { "type": "text", "id": "review_count", "label": "Review count", "default": "1,200" },
+        { "type": "url", "id": "url", "label": "Product URL" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "product", "settings": { "title": "Piña Colada",          "badge": "Back in Stock", "review_count": "412" } },
+      { "type": "product", "settings": { "title": "Vanilla Milkshake",    "review_count": "3,401" } },
+      { "type": "product", "settings": { "title": "Chocolate Fudge",      "review_count": "4,128" } },
+      { "type": "product", "settings": { "title": "Strawberries & Cream", "review_count": "2,612" } },
+      { "type": "product", "settings": { "title": "Vanilla Cupcake",      "review_count": "1,855" } },
+      { "type": "product", "settings": { "title": "Peanut Butter",        "review_count": "2,940" } },
+      { "type": "product", "settings": { "title": "Mocha",                "review_count": "1,711" } },
+      { "type": "product", "settings": { "title": "Salted Caramel",       "review_count": "2,330" } }
+    ]
+  },
+  "presets": [{ "name": "Featured products" }]
+}
+{% endschema %}

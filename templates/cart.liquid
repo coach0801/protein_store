@@ -1,0 +1,44 @@
+<div class="cart">
+  <div class="container">
+    <h1 class="cart__title">{{ 'cart.general.title' | t }}</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="cart__items">
+          {% for item in cart.items %}
+            <div class="cart__item">
+              <div class="cart__item-media">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 200 | image_tag: alt: item.title }}
+                {% endif %}
+              </div>
+              <div class="cart__item-info">
+                <div class="cart__item-title">{{ item.product.title }}</div>
+                <div class="cart__item-meta">{{ item.variant.title }}</div>
+              </div>
+              <div class="cart__item-price">{{ item.line_price | money }}</div>
+              <div class="cart__item-action">
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:64px; padding:8px; text-align:center; border-radius:8px; border:1px solid var(--color-border);">
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart__totals">
+          <span>Subtotal</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+
+        <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="submit" name="update" class="btn btn--secondary">Update Cart</button>
+          <button type="submit" name="checkout" class="btn btn--primary">Checkout</button>
+        </div>
+      </form>
+    {% else %}
+      <div class="cart__empty">
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Continue Browsing</a>
+      </div>
+    {% endif %}
+  </div>
+</div>

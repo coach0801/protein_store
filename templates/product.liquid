@@ -1,0 +1,61 @@
+<div class="product">
+  <div class="container">
+    <div class="product__layout">
+      <div class="product__media">
+        {% if product.featured_image %}
+          {{ product.featured_image | image_url: width: 1000 | image_tag: alt: product.title }}
+        {% else %}
+          <div class="product__media-label">{{ product.title | default: 'Good Protein Shake' }}</div>
+        {% endif %}
+      </div>
+
+      <div class="product__info">
+        <h1 class="product__title">{{ product.title | default: 'All-in-One Shake' }}</h1>
+
+        <div class="product__rating">
+          <span class="product__rating-stars">★★★★★</span>
+          <span>5.0 · {{ product.metafields.reviews.count | default: '2,140' }} verified reviews</span>
+        </div>
+
+        <div class="product__price">{{ product.price | money | default: '$37.99' }} <span style="color: var(--color-muted); font-weight: 400; font-size: .9rem;">CAD</span></div>
+
+        <p class="product__desc">
+          {{ product.description | default: 'Balanced, convenient daily nutrition — plant-based protein, vitamins and minerals, fibre, probiotics, antioxidants, and superfoods in every scoop. 440g bag, ~10 servings.' }}
+        </p>
+
+        {% form 'product', product, data-product-form: '' %}
+          {% if product.variants.size > 1 %}
+            <div class="product__variants">
+              <label for="variant-select">Flavor</label>
+              <select id="variant-select" name="id">
+                {% for variant in product.variants %}
+                  <option value="{{ variant.id }}">{{ variant.title }} — {{ variant.price | money }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% else %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {% endif %}
+
+          <div class="product__quantity" data-qty>
+            <label for="qty">Quantity</label>
+            <button type="button" data-qty-minus aria-label="Decrease">−</button>
+            <input id="qty" type="number" name="quantity" value="1" min="1" data-qty-input>
+            <button type="button" data-qty-plus aria-label="Increase">+</button>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">Add to Cart</button>
+        {% endform %}
+
+        <div class="product__benefits">
+          <div class="product__benefit">Plant-based protein</div>
+          <div class="product__benefit">25+ vitamins & minerals</div>
+          <div class="product__benefit">Fibre, probiotics, antioxidants</div>
+          <div class="product__benefit">No artificial sweeteners</div>
+          <div class="product__benefit">Made in Canada</div>
+          <div class="product__benefit">60-day satisfaction guarantee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

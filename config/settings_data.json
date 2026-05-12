@@ -1,0 +1,24 @@
+{
+  "current": {
+    "color_primary": "#1d6fb8",
+    "color_text": "#14202b",
+    "color_accent": "#f8c8c1",
+    "color_surface": "#f7f4ee",
+    "logo_text_part_one": "Good",
+    "logo_text_part_two": "Protein",
+    "social_instagram": "https://instagram.com/goodprotein",
+    "social_tiktok": "https://tiktok.com/@goodprotein",
+    "social_facebook": "https://facebook.com/goodprotein",
+    "social_linkedin": "https://linkedin.com/company/goodprotein"
+  },
+  "presets": {
+    "Default": {
+      "color_primary": "#1d6fb8",
+      "color_text": "#14202b",
+      "color_accent": "#f8c8c1",
+      "color_surface": "#f7f4ee",
+      "logo_text_part_one": "Good",
+      "logo_text_part_two": "Protein"
+    }
+  }
+}

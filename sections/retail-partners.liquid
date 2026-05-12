@@ -1,0 +1,44 @@
+<section class="retail">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+    </div>
+    <div class="retail__logos">
+      {% for block in section.blocks %}
+        <span class="retail__logo">{{ block.settings.name }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Retail partners",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find Us In Store" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Available at retailers across Canada" }
+  ],
+  "blocks": [
+    {
+      "type": "retailer",
+      "name": "Retailer",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "retailer", "settings": { "name": "Bulk Barn" } },
+      { "type": "retailer", "settings": { "name": "Avril" } },
+      { "type": "retailer", "settings": { "name": "Metro" } },
+      { "type": "retailer", "settings": { "name": "Costco" } },
+      { "type": "retailer", "settings": { "name": "IGA" } },
+      { "type": "retailer", "settings": { "name": "Sobeys" } }
+    ]
+  },
+  "presets": [{ "name": "Retail partners" }]
+}
+{% endschema %}

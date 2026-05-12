@@ -1,0 +1,50 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__content">
+        {% if section.settings.eyebrow != blank %}
+          <span class="hero__eyebrow">{{ section.settings.eyebrow }}</span>
+        {% endif %}
+        <h1 class="hero__title">{{ section.settings.title }}</h1>
+        <p class="hero__subtitle">{{ section.settings.subtitle }}</p>
+        <div class="hero__cta">
+          <a href="{{ section.settings.cta_url }}" class="btn btn--primary">{{ section.settings.cta_label }}</a>
+          {% if section.settings.secondary_cta_label != blank %}
+            <a href="{{ section.settings.secondary_cta_url }}" class="btn btn--secondary">{{ section.settings.secondary_cta_label }}</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="hero__visual">
+        {% if section.settings.badge != blank %}
+          <span class="hero__badge">{{ section.settings.badge }}</span>
+        {% endif %}
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 800 | image_tag: alt: section.settings.title }}
+        {% else %}
+          <div class="hero__product-name">{{ section.settings.product_name }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Back by Popular Demand" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Piña Colada is Back" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Our first sip of summer has arrived. Order your bag now before it sells out!" },
+    { "type": "text", "id": "cta_label", "label": "Primary CTA label", "default": "Shop Now" },
+    { "type": "url", "id": "cta_url", "label": "Primary CTA URL" },
+    { "type": "text", "id": "secondary_cta_label", "label": "Secondary CTA label", "default": "Learn More" },
+    { "type": "url", "id": "secondary_cta_url", "label": "Secondary CTA URL" },
+    { "type": "text", "id": "badge", "label": "Badge", "default": "NEW" },
+    { "type": "text", "id": "product_name", "label": "Featured product name (fallback if no image)", "default": "Piña Colada" },
+    { "type": "image_picker", "id": "image", "label": "Hero image" }
+  ],
+  "presets": [
+    { "name": "Hero banner" }
+  ]
+}
+{% endschema %}

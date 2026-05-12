@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Back by Popular Demand",
+        "title": "Piña Colada is Back",
+        "subtitle": "Our first sip of summer has arrived. Order your bag now before it sells out!",
+        "cta_label": "Shop Now",
+        "cta_url": "/collections/all",
+        "secondary_cta_label": "Learn More",
+        "secondary_cta_url": "/pages/our-story",
+        "badge": "NEW",
+        "product_name": "Piña Colada"
+      }
+    },
+    "trust-strip": {
+      "type": "trust-strip"
+    },
+    "featured-products": {
+      "type": "featured-products"
+    },
+    "value-props": {
+      "type": "value-props"
+    },
+    "collection-list": {
+      "type": "collection-list"
+    },
+    "retail-partners": {
+      "type": "retail-partners"
+    },
+    "recipes": {
+      "type": "recipes"
+    },
+    "testimonials": {
+      "type": "testimonials"
+    },
+    "newsletter": {
+      "type": "newsletter"
+    }
+  },
+  "order": [
+    "hero",
+    "trust-strip",
+    "featured-products",
+    "value-props",
+    "collection-list",
+    "retail-partners",
+    "recipes",
+    "testimonials",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,48 @@
+<section class="value-props">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+    </div>
+    <div class="value-props__grid">
+      {% for block in section.blocks %}
+        <div class="value-prop">
+          <div class="value-prop__icon">{{ block.settings.icon }}</div>
+          <div class="value-prop__title">{{ block.settings.title }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Value props",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What's Inside" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Everyday nutrition, made delicious" }
+  ],
+  "blocks": [
+    {
+      "type": "prop",
+      "name": "Prop",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🌱" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Plant-Based Protein" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "prop", "settings": { "icon": "🌱", "title": "Plant-Based Protein" } },
+      { "type": "prop", "settings": { "icon": "💊", "title": "Vitamins + Minerals" } },
+      { "type": "prop", "settings": { "icon": "🌾", "title": "Fibre" } },
+      { "type": "prop", "settings": { "icon": "🦠", "title": "Probiotics" } },
+      { "type": "prop", "settings": { "icon": "🫐", "title": "Antioxidants" } },
+      { "type": "prop", "settings": { "icon": "✨", "title": "Superfoods" } }
+    ]
+  },
+  "presets": [{ "name": "Value props" }]
+}
+{% endschema %}

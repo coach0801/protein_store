@@ -1,0 +1,31 @@
+# Claude / harness
+.claude/
+*.tmp.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Shopify CLI
+.shopify-cli.yml
+.shopifyignore
+
+# Dependencies (if you ever add a build pipeline)
+node_modules/
+dist/
+.cache/
+
+# Env
+.env
+.env.local

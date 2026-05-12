@@ -1,0 +1,53 @@
+<section class="recipes">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    <div class="recipes__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="recipe-card">
+          <div class="recipe-card__media">{{ block.settings.title }}</div>
+          <div class="recipe-card__body">
+            <span class="recipe-card__tag">{{ block.settings.tag }}</span>
+            <h3 class="recipe-card__title">{{ block.settings.title }}</h3>
+            <p style="color:var(--color-muted); margin: 0; font-size: .9rem;">{{ block.settings.description }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recipes",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Get Inspired" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Shake up your routine" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Smoothies, bowls, and snacks crafted by our community." }
+  ],
+  "blocks": [
+    {
+      "type": "recipe",
+      "name": "Recipe",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Smoothie" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "url", "id": "url", "label": "URL" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "recipe", "settings": { "tag": "Smoothie",      "title": "Tropical Sunrise Shake",       "description": "A bright morning blend with mango, pineapple, and a Piña Colada scoop." } },
+      { "type": "recipe", "settings": { "tag": "Smoothie Bowl", "title": "Berry Antioxidant Bowl",       "description": "Loaded with mixed berries, granola, and our Mixed Berries shake." } },
+      { "type": "recipe", "settings": { "tag": "Snack",         "title": "Salted Caramel Protein Bites", "description": "Five-ingredient no-bake bites perfect for an afternoon pick-me-up." } }
+    ]
+  },
+  "presets": [{ "name": "Recipes" }]
+}
+{% endschema %}

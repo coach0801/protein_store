@@ -1,0 +1,53 @@
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="site-header__inner">
+      <button class="nav-toggle" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+
+      <nav class="site-header__nav" data-nav aria-label="Primary">
+        {% for block in section.blocks %}
+          {% if block.type == 'link' %}
+            <a href="{{ block.settings.url }}">{{ block.settings.label }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+
+      <a href="{{ routes.root_url }}" class="site-header__logo">
+        {{ settings.logo_text_part_one }}<span>{{ settings.logo_text_part_two }}</span>
+      </a>
+
+      <div class="site-header__actions">
+        <a href="{{ routes.search_url | default: '/search' }}" aria-label="Search">&#128269;</a>
+        <a href="{{ routes.account_url | default: '/account' }}" aria-label="Account">&#128100;</a>
+        <button type="button" data-cart-open aria-label="Cart">
+          &#128722;
+          <span class="cart-count">{{ cart.item_count | default: 0 }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menu link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop" },
+        { "type": "url", "id": "url", "label": "URL" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "link", "settings": { "label": "Shop", "url": "/collections/all" } },
+      { "type": "link", "settings": { "label": "Learn", "url": "/pages/our-story" } },
+      { "type": "link", "settings": { "label": "Subscribe", "url": "/pages/subscribe" } },
+      { "type": "link", "settings": { "label": "Recipes", "url": "/blogs/recipes" } }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Good Protein",
+    "theme_version": "1.0.0",
+    "theme_author": "Good Protein Team",
+    "theme_documentation_url": "https://goodprotein.ca",
+    "theme_support_url": "https://goodprotein.ca/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary brand color",
+        "default": "#1d6fb8"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Body text color",
+        "default": "#14202b"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent color",
+        "default": "#f8c8c1"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface (neutral) color",
+        "default": "#f7f4ee"
+      }
+    ]
+  },
+  {
+    "name": "Logo & Branding",
+    "settings": [
+      {
+        "type": "text",
+        "id": "logo_text_part_one",
+        "label": "Logo text (first word)",
+        "default": "Good"
+      },
+      {
+        "type": "text",
+        "id": "logo_text_part_two",
+        "label": "Logo text (second word)",
+        "default": "Protein"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn"
+      }
+    ]
+  }
+]

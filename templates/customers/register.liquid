@@ -1,0 +1,23 @@
+<div class="page" style="max-width:480px;">
+  <h1 class="page__title">{{ 'customer.register.title' | t }}</h1>
+  {% form 'create_customer' %}
+    {{ form.errors | default_errors }}
+    <div style="margin-bottom:16px;">
+      <label for="first_name">{{ 'customer.register.first_name' | t }}</label>
+      <input id="first_name" name="customer[first_name]" type="text" style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid var(--color-border); font:inherit;">
+    </div>
+    <div style="margin-bottom:16px;">
+      <label for="last_name">{{ 'customer.register.last_name' | t }}</label>
+      <input id="last_name" name="customer[last_name]" type="text" style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid var(--color-border); font:inherit;">
+    </div>
+    <div style="margin-bottom:16px;">
+      <label for="email">{{ 'customer.login.email' | t }}</label>
+      <input id="email" name="customer[email]" type="email" required style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid var(--color-border); font:inherit;">
+    </div>
+    <div style="margin-bottom:16px;">
+      <label for="password">{{ 'customer.login.password' | t }}</label>
+      <input id="password" name="customer[password]" type="password" required style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid var(--color-border); font:inherit;">
+    </div>
+    <button type="submit" class="btn btn--primary btn--block">{{ 'customer.register.submit' | t }}</button>
+  {% endform %}
+</div>

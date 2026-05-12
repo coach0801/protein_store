@@ -1,0 +1,61 @@
+<section class="collection-list">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      <p class="section-header__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    <div class="collection-list__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="collection-tile collection-tile--{{ block.settings.style }}">
+          <span class="collection-tile__eyebrow">{{ block.settings.eyebrow }}</span>
+          <h3 class="collection-tile__title">{{ block.settings.title }}</h3>
+          <p class="collection-tile__desc">{{ block.settings.description }}</p>
+          <span class="collection-tile__cta">{{ block.settings.cta_label }} →</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find Your Fit" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Three Ways to Power Your Day" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Whether you're refuelling after a workout, replacing a meal, or topping up your wellness routine, we've got you covered." }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Daily Nutrition" },
+        { "type": "text", "id": "title", "label": "Title", "default": "All-in-One Shake" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Plant-based protein with 25+ superfoods. The complete daily shake." },
+        { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Shop the collection" },
+        { "type": "url", "id": "url", "label": "URL" },
+        {
+          "type": "select", "id": "style", "label": "Style",
+          "options": [
+            { "value": "shake",    "label": "Blue/peach" },
+            { "value": "protein",  "label": "Coral/orange" },
+            { "value": "wellness", "label": "Green/yellow" }
+          ],
+          "default": "shake"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "tile", "settings": { "eyebrow": "Daily Nutrition", "title": "All-in-One Shake", "description": "14 flavors of plant-based protein plus vitamins, fibre, probiotics, and superfoods.", "style": "shake" } },
+      { "type": "tile", "settings": { "eyebrow": "Fitness & Recovery", "title": "32g High-Protein Shake", "description": "Higher-protein blend designed for strength training, recovery, and active days.", "style": "protein" } },
+      { "type": "tile", "settings": { "eyebrow": "Superfood Boost", "title": "Functional Wellness", "description": "Green superfood juices and collagen boosters to round out your routine.", "style": "wellness" } }
+    ]
+  },
+  "presets": [{ "name": "Collection list" }]
+}
+{% endschema %}
